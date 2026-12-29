@@ -65,7 +65,7 @@ docs/              SQL migrations (source of truth) and the data model doc
 
 ## Status
 
-The fetch and cluster stages run end to end. Enrichment and image generation are the next phases, and the mobile client is being built against the published events.
+All four pipeline stages run end to end, from RSS fetch to published events with generated covers. The Expo client has the feed and the news detail sheet, and both were verified on a physical iPhone. Reactions are next.
 
 ## Running it locally
 
