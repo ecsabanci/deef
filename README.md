@@ -79,6 +79,10 @@ Apply the migrations by pasting each file into the Supabase SQL editor, in order
 
 - `docs/001_initial_schema.sql` (tables, RLS, category and settings seeds)
 - `docs/002_cluster_similarity_rpc.sql` (similarity search RPC)
+- `docs/003_image_settings.sql` (image model, resolution, ratio and price settings)
+- `docs/004_style_prompt_full_bleed.sql` (full-bleed rule for style prompts)
+- `docs/005_style_prompt_tone_neutral.sql` (style prompts carry technique only, 3:4 covers)
+- `docs/006_event_source_url.sql` (source link on events)
 
 Create `apps/backend/.env.local`. All four values are required and startup fails with a Zod error naming anything missing.
 
@@ -107,6 +111,8 @@ Trigger the pipeline by hand. This is exactly what Vercel Cron does in productio
 ```bash
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/fetch
 curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/cluster
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/enrich
+curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/images
 ```
 
-Both return a JSON summary. Requests without the correct bearer secret get a 401. `GET /api/health` is unauthenticated and checks that the environment is wired correctly.
+Each returns a JSON summary. Requests without the correct bearer secret get a 401. `GET /api/health` is unauthenticated and checks that the environment is wired correctly.
